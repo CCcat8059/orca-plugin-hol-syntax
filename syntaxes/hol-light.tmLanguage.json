@@ -1,0 +1,157 @@
+{
+  "name": "HOL Light",
+  "scopeName": "source.hol-light",
+  "fileTypes": ["ml", "hl"],
+  "patterns": [
+    { "include": "#comment" },
+    { "include": "#char" },
+    { "include": "#string" },
+    { "include": "#type-quotation" },
+    { "include": "#variant" },
+    { "include": "#term-quotation" },
+    { "include": "#shell" }
+  ],
+  "repository": {
+    "comment": {
+      "name": "comment.block.hol-light",
+      "begin": "\\(\\*",
+      "end": "\\*\\)",
+      "patterns": [{ "include": "#comment" }]
+    },
+    "char": {
+      "name": "string.quoted.single.hol-light",
+      "match": "(?<![\\w'])'(?:[^'\\\\]|\\\\(?:x[0-9A-Fa-f]{2}|o[0-3][0-7]{2}|\\d{3}|[ bnrt'\"\\\\]))'"
+    },
+    "string": {
+      "name": "string.quoted.double.hol-light",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [{ "name": "constant.character.escape.hol-light", "match": "\\\\." }]
+    },
+    "type-quotation": {
+      "begin": "`(?=\\s*:)",
+      "end": "`|(?=;;)|^(?=(?:let|type|module|open|include|val|exception|end)\\b)",
+      "beginCaptures": { "0": { "name": "string.quoted.other.begin.hol-light" } },
+      "endCaptures": { "0": { "name": "string.quoted.other.end.hol-light" } },
+      "contentName": "entity.name.type.hol-light"
+    },
+    "variant": {
+      "comment": "An ordinary OCaml polymorphic variant such as `Red, not a term: followed by something no term has after its first word, or capitalized like a variant with no closing backquote on the line",
+      "name": "constant.language.variant.hol-light",
+      "match": "`(?:[A-Za-z_][\\w']*(?![\\w'])(?=\\s*(?:->|\\|(?![\\-|])|[\\])};]|(?:when|as|then|else|with|of)\\b))|(?!(?:Cx|Re|Im)\\b)[A-Z][a-z][\\w']*(?![^`]*`(?![A-Za-z_])))"
+    },
+    "term-quotation": {
+      "comment": "No term holds ;; or starts a line with a top-level keyword, so stop there: a misread backquote then spoils one definition, not the rest of the file",
+      "begin": "`",
+      "end": "`|(?=;;)|^(?=(?:let|type|module|open|include|val|exception|end)\\b)",
+      "beginCaptures": { "0": { "name": "string.quoted.other.begin.hol-light" } },
+      "endCaptures": { "0": { "name": "string.quoted.other.end.hol-light" } },
+      "contentName": "meta.term.hol-light",
+      "patterns": [{ "include": "#term" }]
+    },
+    "term": {
+      "patterns": [
+        { "name": "comment.line.double-slash.hol-light", "match": "(?<![!@#$%^&*\\-+|\\\\<=>/?~.:])//(?![!@#$%^&*\\-+|\\\\<=>/?~.:])[^`]*" },
+        { "name": "string.quoted.double.hol-light", "match": "\"(?:[^\"\\\\`]|\\\\.)*\"" },
+        { "include": "#type-annotation-continued" },
+        { "include": "#type-annotation" },
+        {
+          "name": "constant.numeric.injection.hol-light",
+          "match": "(?<![!@#$%^&*\\-+|\\\\<=>/?~.:])&\\s?(?:0x[0-9A-Fa-f]+|0b[01]+|\\d+)(?![\\w'])"
+        },
+        {
+          "comment": "HOL Light decimals (#1.5) and matrix or vector indices (M$1$2)",
+          "name": "constant.numeric.hol-light",
+          "match": "(?<![!@%^&*\\-+|\\\\<=>/?~.:])(?:#\\d+(?:\\.\\d+)?|\\$\\d+)(?![\\w'])"
+        },
+        { "name": "constant.numeric.hol-light", "match": "(?<![\\w'])(?:0x[0-9A-Fa-f]+|0b[01]+|\\d+)(?![\\w'])" },
+        {
+          "name": "keyword.control.connective.hol-light",
+          "match": "(?<![!@#$%^&*\\-+|\\\\<=>/?~.:])(?:/\\\\|\\\\/|<=>|==>|\\|-|~)(?![!@#$%^&*\\-+|\\\\<=>/?~.:])"
+        },
+        {
+          "name": "keyword.control.binder.hol-light",
+          "match": "(?<![!@#$%^&*\\-+|\\\\<=>/?~.:])(?:\\?!|[!?\\\\@])(?=\\s*(?:[A-Za-z_(]|$))"
+        },
+        {
+          "comment": "A value spliced in from OCaml: ^tm",
+          "name": "entity.name.tag.antiquotation.hol-light",
+          "match": "(?<=[\\s(\\[{,;`])\\^(?:[A-Za-z_][\\w']*|(?=\\())"
+        },
+        {
+          "comment": "Integer negation and congruence",
+          "name": "support.function.operator.hol-light",
+          "match": "(?<![!@#$%^&*\\-+|\\\\<=>/?~.:])(?:--|==)(?![!@#$%^&*\\-+|\\\\<=>/?~.:])"
+        },
+        { "comment": "Any other run of symbols is one HOL token; leave it plain", "match": "[!@#$%^&*\\-+|\\\\<=>/?~.:]+" },
+        {
+          "name": "keyword.control.hol-light",
+          "match": "(?<![\\w'])(?:if|then|else|let|in|and|match|with|when|function|fun|lambda|minimal)(?![\\w'])"
+        },
+        { "name": "constant.language.hol-light", "match": "(?<![\\w'])[TF](?![\\w'])" },
+        {
+          "name": "support.function.hol-light",
+          "match": "(?<![\\w'])(?:abs|pow|rem|div|divides|gcd|lcm|coprime|prime|mod|MOD|DIV|EXP|SUC|PRE|MIN|MAX|min|max|inv|sqrt|sgn|int_sgn|real_sgn|sum|nsum|isum|iterate|FST|SND|EVEN|ODD|CARD|FINITE|HD|TL|APPEND|LENGTH|EL|MAP|CONS|NIL|IN|INTER|UNION|DIFF|SUBSET|PSUBSET|INSERT|DELETE|DISJOINT|EMPTY|UNIV|IMAGE|real_of_num|real_of_int|int_of_num|int_of_real|num_of_int|val|ival|word|iword|transp|det|dot)(?![\\w'])"
+        },
+        { "comment": "Consume whole identifiers so x' and names holding keywords stay plain", "match": "[A-Za-z_][\\w']*" }
+      ]
+    },
+    "type-annotation": {
+      "comment": "Group 1 is one type, following parse_pretype in HOL Light's parser.ml; it calls itself for ->, #, ^, + and tuples.",
+      "name": "entity.name.type.annotation.hol-light",
+      "match": "(?<![!@#$%^&*\\-+|\\\\<=>/?~.:]):(\\s*(?:\\(\\g<1>(?:\\s*,\\g<1>)*\\s*\\)(?:[A-Za-z_][\\w']*)?|\\??[\\w'][\\w']*)(?:\\s+(?:list|word|group|ring|option|finite_sum|finite_prod|net|topology|metric|matroid|multivector|stream)(?![\\w']))*(?:\\s*(?:->|[#^+](?![!@#$%^&*\\-+|\\\\<=>/?~.:]))\\g<1>)?)"
+    },
+    "type-annotation-continued": {
+      "comment": "An annotation broken after ->, # or ^ goes on at the start of the next line",
+      "name": "entity.name.type.annotation.hol-light",
+      "begin": "(?<![!@#$%^&*\\-+|\\\\<=>/?~.:]):(?=[\\w\\s'(),#^>?\\-]*(?:->|[#^])\\s*$)",
+      "end": "(?=[^\\w\\s'(),#^>?\\-])|(?=\\))|(?<=[\\w'])(?=\\s+[\\w'(])",
+      "patterns": [
+        { "include": "#type-parens" },
+        { "match": "->|[#^,]" },
+        { "match": "[\\w'?]+(?:\\s+(?:list|word|group|ring|option)(?![\\w']))*" }
+      ]
+    },
+    "type-parens": {
+      "begin": "\\(",
+      "end": "\\)|(?=`)",
+      "patterns": [{ "include": "#type-parens" }]
+    },
+    "shell": {
+      "patterns": [
+        { "name": "invalid.unsound.hol-light", "match": "(?<![\\w'])(?:new_axiom|mk_thm|CHEAT_TAC)(?![\\w'])" },
+        { "name": "keyword.control.import.hol-light", "match": "(?<![\\w'])(?:needs|loads|loadt)(?![\\w'])" },
+        {
+          "comment": "Tacticals: they combine tactics or pass a theorem to one",
+          "name": "keyword.control.tactical.hol-light",
+          "match": "(?<![\\w'])(?:THEN|THENL|THENC|ORELSE|ORELSEC|REPEAT|REPEATC|TRY|TRY_CONV|EVERY|FIRST|MAP_EVERY|MAP_FIRST|CHANGED_TAC|REPLICATE_TAC|VALID|ALL_TAC|NO_TAC|ASSUM_LIST|POP_ASSUM_LIST|\\w+_THEN2?|\\w+_TCL|(?:\\w+_)?ASSUM)(?![\\w'])"
+        },
+        {
+          "comment": "Tactics, conversions and inference rules",
+          "name": "support.function.tactic.hol-light",
+          "match": "(?<![\\w'])(?:[A-Z]\\w*_(?:TAC|CONV|RULE)\\d*|MP|MATCH_MP|SPEC|SPECL|SPEC_ALL|ISPEC|ISPECL|GEN|GENL|GEN_ALL|SYM|GSYM|TRANS|REFL|CONJ|CONJUNCT1|CONJUNCT2|CONJUNCTS|CONJ_PAIR|DISCH|DISCH_ALL|UNDISCH|UNDISCH_ALL|ASSUME|INST|INST_TYPE|PART_MATCH|EQ_MP|EQT_INTRO|EQT_ELIM|EQF_INTRO|EQF_ELIM|AP_TERM|AP_THM|MK_COMB|ABS|BETA|EXISTS|CHOOSE|CONTR|NOT_INTRO|NOT_ELIM|REWR_CONV)(?![\\w'])"
+        },
+        {
+          "name": "support.function.definition.hol-light",
+          "match": "(?<![\\w'])(?:prove|prove_by_refinement|define|define_type|new_definition|new_basic_definition|new_recursive_definition|new_inductive_definition|new_specification|new_type_definition|new_type_abbrev|new_constant|new_type|prioritize_(?:num|int|real|complex))(?![\\w'])"
+        },
+        {
+          "comment": "constant.numeric is deliberate: it is the scope Orca's Match Terminal theme paints cyan",
+          "match": "(?<![\\w'])(?:let|and)\\s+([A-Za-z_][\\w']*)(?=\\s*=\\s*(?:prove|define|new_)\\w*)",
+          "captures": {
+            "0": { "name": "keyword.other.hol-light" },
+            "1": { "name": "constant.numeric.theorem.hol-light" }
+          }
+        },
+        { "name": "constant.numeric.theorem.hol-light", "match": "(?<![\\w'])[A-Z][A-Z0-9_][\\w']*(?![\\w'.])" },
+        {
+          "name": "keyword.other.hol-light",
+          "match": "(?<![\\w'])(?:let|in|and|rec|nonrec|open|include|module|struct|sig|end|val|external|type|of|exception|fun|function|begin|if|then|else|match|with|when|as|try|raise|failwith|while|for|to|downto|do|done|mutable|lazy|assert|true|false)(?![\\w'])"
+        },
+        { "name": "constant.numeric.hol-light", "match": "(?<![\\w'])\\d[\\w]*(?:\\.\\d*)?" },
+        { "name": "punctuation.terminator.hol-light", "match": ";;" },
+        { "comment": "Consume whole identifiers so x' never opens a character literal", "match": "[A-Za-z_][\\w']*" }
+      ]
+    }
+  }
+}

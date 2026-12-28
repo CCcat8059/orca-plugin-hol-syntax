@@ -1,0 +1,45 @@
+{
+  "manifestVersion": 2,
+  "id": "hol-light-syntax",
+  "name": "HOL Light Syntax",
+  "version": "0.1.0",
+  "execution": "data",
+  "description": "Syntax highlighting for HOL Light proof files (.ml, .hl), including the terms inside backquotes.",
+  "license": "MIT",
+  "repository": "https://github.com/CCcat8059/orca-plugin-hol-syntax",
+  "engines": {
+    "orca": ">=1.4.246"
+  },
+  "contributes": {
+    "syntaxes": [
+      {
+        "id": "hol-light",
+        "title": "HOL Light",
+        "scopeName": "source.hol-light",
+        "path": "syntaxes/hol-light.tmLanguage.json",
+        "configuration": "syntaxes/language-configuration.json",
+        "extensions": [
+          ".ml",
+          ".hl"
+        ]
+      }
+    ]
+  },
+  "capabilities": [],
+  "cover": {
+    "path": "images/cover.png",
+    "alt": "A HOL Light proof with the types, connectives, numbers and tactics in different colors"
+  },
+  "screenshots": [
+    {
+      "path": "images/comparison.png",
+      "alt": "The same HOL Light proof colored by an OCaml grammar and by HOL Light Syntax",
+      "caption": "An OCaml grammar compared with HOL Light Syntax"
+    },
+    {
+      "path": "images/orca-dark.png",
+      "alt": "The sample file in the colors of Orca's built-in dark theme",
+      "caption": "Orca's built-in dark theme"
+    }
+  ]
+}
